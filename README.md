@@ -1,7 +1,7 @@
 # 💹 Dash Investidor — Conexão com API do Mercado Bitcoin
 
 > **Simulação de carteira de investimentos com dados reais da API pública do Mercado Bitcoin.**
-> Projeto desenvolvido para o teste técnico de integração com a B3 (adaptado para ambiente público).
+> Projeto desenvolvido para o teste técnico de integração (adaptado para ambiente público).
 
 ---
 
