@@ -1,71 +1,54 @@
-# Carteira Mercado Bitcoin — Fechamento Diário + P&L
+# 💹 Dash Investidor — Conexão com API do Mercado Bitcoin
 
-Dashboard em React + Vite que consome **API pública do Mercado Bitcoin** para:
-- buscar **fechamento diário (day-summary)** por período;
-- simular **carteira com compras em BRL**, calculando quantidade pelo preço de fechamento do dia da compra (ou próximo disponível);
-- exibir **P&L por ativo**, **alocação** e **métricas de risco** (retorno, volatilidade anualizada, máx. drawdown).
+> **Simulação de carteira de investimentos com dados reais da API pública do Mercado Bitcoin.**
+> Projeto desenvolvido para o teste técnico de integração com a B3 (adaptado para ambiente público).
 
-## Tecnologias
-- React + TypeScript + Vite
-- Tailwind CSS
-- Recharts
-- lucide-react (ícones)
+---
 
-## Rodando o projeto
-```bash
-npm i
-npm run dev
-```
+![React](https://img.shields.io/badge/React-18.2-blue?logo=react)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.3-blue?logo=typescript)
+![Vite](https://img.shields.io/badge/Vite-5.0-646CFF?logo=vite)
+![TailwindCSS](https://img.shields.io/badge/TailwindCSS-3.4-06B6D4?logo=tailwindcss)
+![Status](https://img.shields.io/badge/status-em%20desenvolvimento-yellow)
+![License](https://img.shields.io/badge/license-MIT-green)
 
-> **Obs.:** a API usada é pública, não há autenticação. Opcionalmente você pode setar `VITE_API_BASE` em `.env`.
+---
 
-## Variáveis de ambiente
-Crie um `.env` (ou use `.env.example`) se quiser customizar:
-```
-VITE_API_BASE=https://www.mercadobitcoin.net/api
-# SERVER_CACHE_SECONDS=900
-```
+## 🧭 **Visão geral**
 
-## Principais telas/funcionalidades
-- **Cards do ativo**: último, máximo, mínimo, volume (com tooltips).
-- **Gráfico de fechamento diário (close)** do ativo no período.
-- **Carteira (compras em BRL)**: informe ativos, data da compra e valor em BRL. Inputs com formato monetário pt-BR.
-- **Métricas da carteira**: Valor inicial (soma dos aportes), Valor atual, Retorno no período, Vol. anualizada, Máx. Drawdown.
-- **Valor da carteira no tempo** (linha).
-- **Alocação por ativo** (pizza colorida).
-- **P&L por ativo** (tabela com totais).
+Este projeto demonstra uma **integração real com a API pública do Mercado Bitcoin** para:
+- consultar **cotações e preços de fechamento diário**;
+- simular **carteira de ativos em reais (BRL)**;
+- calcular métricas financeiras como **retorno, volatilidade anualizada e drawdown máximo**;
+- exibir **gráficos interativos e composição da carteira**.
 
-## Melhorias de qualidade adicionadas
-- Componentização (arquitetura `src/components/*`).
-- **Persistência** das compras (`localStorage`).
-- **Validação** do período (start <= end) com disable de botões.
-- **Loading states** em botões (Buscar/Atualizar).
-- **Empty states** amigáveis quando não há dados.
-- **Tooltips** explicativos em cards, tabela e campos da carteira.
-- Acessibilidade básica (`aria-label` em botões de ação e ícones).
+O foco é apresentar **boas práticas de arquitetura front-end e consumo de APIs financeiras.**
 
-## Limitações conhecidas
-- `day-summary` depende de preços diários; feriados e dias sem negociação podem gerar "buracos". O app usa o **próximo dia com preço** para converter BRL em quantidade.
-- A API pública pode ter **rate limits**; para uso intenso, considere um **proxy com cache**.
+---
 
-## Estrutura
-```
-src/
-├─ App.tsx
-├─ main.tsx
-├─ styles.css
-└─ components/
-   ├─ AllocationChart.tsx
-   ├─ ChartPortfolio.tsx
-   ├─ ChartPrice.tsx
-   ├─ Filters.tsx
-   ├─ InfoIcon.tsx
-   ├─ MetricCard.tsx
-   ├─ PLTable.tsx
-   ├─ PortfolioMetrics.tsx
-   ├─ TransactionsEditor.tsx
-   └─ utils.ts
-```
+## 🖥️ **Preview**
 
-## Licença
-Uso livre para fins de teste/técnico.
+<p align="center">
+  <img src="https://github.com/ewertonfranca94/dash-investidor/assets/preview-example.png" alt="Preview da dashboard" width="800" />
+</p>
+
+> A interface mostra as métricas principais (último preço, máximo, mínimo, volume) e a evolução da carteira no tempo.
+
+---
+
+## ⚙️ **Funcionalidades**
+
+✅ Consulta à API pública do Mercado Bitcoin (endpoint `/day-summary`)  
+✅ Gráficos de fechamento diário e valor da carteira  
+✅ Simulação de compras em BRL, com cálculo automático da quantidade de moedas  
+✅ Cálculo de **P&L por ativo**, **retorno no período**, **volatilidade anualizada** e **máx. drawdown**  
+✅ Tooltips informativos em todos os indicadores  
+✅ Gráficos de **alocação de ativos (pizza)** e **valor da carteira (linha)**  
+✅ **Persistência local** via `localStorage`  
+✅ Validação de datas e botões com estado de carregamento  
+✅ Layout responsivo, minimalista e limpo (Tailwind + Recharts)
+
+---
+
+## 🧩 **Arquitetura**
+
